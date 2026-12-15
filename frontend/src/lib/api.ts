@@ -33,9 +33,9 @@ export type ChatEventType = 'THOUGHT' | 'MESSAGE' | 'FILE_EDIT' | 'TOOL_LOG'
 export interface ChatEvent { id: number; type: ChatEventType; sequenceOrder: number; content: string | null; filePath: string | null; metadata: string | null }
 export interface ChatMessage { id: number; role: string; events: ChatEvent[] | null; content: string | null; tokensUsed: number | null; createdAt: string }
 
-function headers(extra?: HeadersInit): Headers {
+function headers(extra?: HeadersInit, auth = true): Headers {
   const h = new Headers(extra)
-  const t = tokenStore.get()
+  const t = auth ? tokenStore.get() : null
   if (t) h.set('Authorization', `Bearer ${t}`)
   return h
 }
@@ -50,7 +50,7 @@ async function toError(res: Response): Promise<ApiError> {
 }
 
 async function request<T>(path: string, init: RequestInit = {}, opts: { text?: boolean; auth?: boolean } = {}): Promise<T> {
-  const h = headers(init.headers)
+  const h = headers(init.headers, opts.auth !== false)
   if (init.body && !h.has('Content-Type')) h.set('Content-Type', 'application/json')
   const res = await fetch(`${API_BASE}${path}`, { ...init, headers: h })
   if (!res.ok) {
