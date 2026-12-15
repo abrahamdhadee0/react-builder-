@@ -1,0 +1,28 @@
+# secrets
+.env
+.env.local
+.env.*.local
+k8s/.env
+
+# dependencies / build output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+/dist
+/build
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.iml
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
